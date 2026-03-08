@@ -774,6 +774,12 @@ public class MainActivity extends AppCompatActivity {
         } else {
             NavigationHelper.gotoMainFragment(getSupportFragmentManager());
         }
+
+        // Open Downloads activity at startup if the user enabled the preference
+        if (sharedPreferences.getBoolean(
+                getString(R.string.open_downloads_at_start_key), false)) {
+            NavigationHelper.openDownloads(this);
+        }
     }
 
     /*//////////////////////////////////////////////////////////////////////////
